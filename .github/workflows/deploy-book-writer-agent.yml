@@ -1,0 +1,68 @@
+name: Deploy book-writer-agent to Cloud Run & Sync GAS
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "book_writer_agent/**"
+      - ".github/workflows/deploy-book-writer-agent.yml"
+  workflow_dispatch:
+
+env:
+  PROJECT_ID: project-35f26850-b6a9-4a41-b69
+  REGION: us-central1
+  SERVICE_NAME: book-writer-agent
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy to Cloud Run
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: ${{ env.SERVICE_NAME }}
+          region: ${{ env.REGION }}
+          source: ./book_writer_agent
+          flags: >-
+            --allow-unauthenticated
+            --memory=2Gi
+            --cpu=2
+            --timeout=300
+          env_vars: |
+            GOOGLE_API_KEY=${{ secrets.GEMINI_API_KEY }}
+            GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}
+            GEMINI_MODEL=gemini-3.5-flash-lite
+            GEMINI_EMBEDDING_MODEL=models/gemini-embedding-001
+
+      - name: Verify Cloud Run HTTP 200 Health Check
+        run: |
+          SERVICE_URL="${{ steps.deploy.outputs.url }}"
+          echo "Deployed Cloud Run URL: $SERVICE_URL"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$SERVICE_URL/health")
+          echo "HTTP Status: $STATUS"
+          test "$STATUS" -eq 200
+
+      - name: Register URL to GAS Properties
+        if: ${{ secrets.GAS_WEBHOOK_URL != '' }}
+        run: |
+          SERVICE_URL="${{ steps.deploy.outputs.url }}"
+          curl -X POST -L -sS \
+            -H "Content-Type: application/json" \
+            -d '{"serviceName": "book-writer-agent", "serviceUrl": "'"$SERVICE_URL"'"}' \
+            "${{ secrets.GAS_WEBHOOK_URL }}"

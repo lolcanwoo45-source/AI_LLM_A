@@ -1,0 +1,13 @@
+# Shared Python virtual environment
+ai-class-env/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.clasprc.json
+book_writer_agent/data/
+book_writer_agent/outputs/
