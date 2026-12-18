@@ -1,0 +1,13 @@
+langgraph
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-google-genai
+langchain-chroma
+chromadb
+tavily-python
+beautifulsoup4
+fastapi
+uvicorn
+pydantic
+python-dotenv

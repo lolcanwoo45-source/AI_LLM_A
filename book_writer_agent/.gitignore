@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.clasprc.json
+data/
+outputs/
+__pycache__/
+*.py[cod]
+*.log
