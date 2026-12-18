@@ -13,8 +13,8 @@
  */
 
 const PROP_CLOUD_RUN_URL = 'CLOUD_RUN_URL';
-// 필요 시 기본 Cloud Run URL을 상수로 지정할 수 있습니다. (Script Properties가 우선 적용됩니다.)
-const DEFAULT_CLOUD_RUN_URL = '';
+// Cloud Run 배포 완료 후 자동 동기화된 기본 서비스 URL (Script Properties가 우선 적용됩니다.)
+const DEFAULT_CLOUD_RUN_URL = 'https://book-writer-agent-jxnhup4waa-uc.a.run.app';
 
 /**
  * 웹 앱 진입점 (GET 요청 시 Stitch 기반 index.html 대시보드 서빙)
