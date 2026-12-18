@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LangGraph ToC Studio — 협업형 목차 작성 및 출간 기획서 생성 대시보드</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#006C49',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#10B981',
+            'light-on-primary-container': '#00422B',
+            'light-secondary': '#0058BE',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#2170E4',
+            'light-on-secondary-container': '#FEFCFF',
+            'light-tertiary': '#A43A3A',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FC7C78',
+            'light-on-tertiary-container': '#711419',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FAF8FF',
+            'light-on-background': '#151B2B',
+            'light-surface': '#FAF8FF',
+            'light-surface-dim': '#D4D9EF',
+            'light-surface-bright': '#FAF8FF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F2F3FF',
+            'light-surface-container': '#EAEDFF',
+            'light-surface-container-high': '#E2E7FD',
+            'light-surface-container-highest': '#DDE2F8',
+            'light-on-surface': '#151B2B',
+            'light-surface-variant': '#D7E6DB',
+            'light-on-surface-variant': '#3C4A42',
+            'light-outline': '#6C7A71',
+            'light-outline-variant': '#BBCABF',
+            'light-inverse-surface': '#2A3040',
+            'light-inverse-on-surface': '#EEF0FF',
+            'light-inverse-primary': '#4EDEA3',
+            'dark-primary': '#4EDEA3',
+            'dark-on-primary': '#003824',
+            'dark-primary-container': '#10B981',
+            'dark-on-primary-container': '#00422B',
+            'dark-secondary': '#ADC6FF',
+            'dark-on-secondary': '#002E6A',
+            'dark-secondary-container': '#0566D9',
+            'dark-on-secondary-container': '#E6ECFF',
+            'dark-tertiary': '#FFB3AF',
+            'dark-on-tertiary': '#650911',
+            'dark-tertiary-container': '#FC7C78',
+            'dark-on-tertiary-container': '#711419',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#0D1322',
+            'dark-on-background': '#DDE2F8',
+            'dark-surface': '#0D1322',
+            'dark-surface-dim': '#0D1322',
+            'dark-surface-bright': '#33394A',
+            'dark-surface-container-lowest': '#080E1D',
+            'dark-surface-container-low': '#151B2B',
+            'dark-surface-container': '#191F2F',
+            'dark-surface-container-high': '#242A3A',
+            'dark-surface-container-highest': '#2F3445',
+            'dark-on-surface': '#DDE2F8',
+            'dark-surface-variant': '#3C4A42',
+            'dark-on-surface-variant': '#BBCABF',
+            'dark-outline': '#86948A',
+            'dark-outline-variant': '#3C4A42',
+            'dark-inverse-surface': '#DDE2F8',
+            'dark-inverse-on-surface': '#2A3040',
+            'dark-inverse-primary': '#006C49',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '24px',
+            'page-margin': '20px',
+          },
+          fontFamily: {
+            'headline': ['"Space Grotesk"', 'sans-serif'],
+            'title': ['"Space Grotesk"', 'sans-serif'],
+            'body': ['"Geist"', '"Noto Sans KR"', 'sans-serif'],
+            'label': ['"Geist"', '"Noto Sans KR"', 'sans-serif'],
+            'mono': ['"Geist Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body { font-family: 'Geist', 'Noto Sans KR', sans-serif; }
+    .md-prose h1 { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 700; margin: 16px 0 8px; }
+    .md-prose h2 { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-size: 16px; font-weight: 600; margin: 14px 0 6px; }
+    .md-prose h3 { font-size: 14px; font-weight: 600; margin: 12px 0 4px; }
+    .md-prose p { font-size: 13px; line-height: 21px; margin: 6px 0; }
+    .md-prose ul, .md-prose ol { padding-left: 20px; margin: 6px 0; font-size: 13px; line-height: 20px; }
+    .md-prose ul { list-style-type: disc; }
+    .md-prose ol { list-style-type: decimal; }
+    .md-prose table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
+    .md-prose th, .md-prose td { border: 1px solid rgba(134, 148, 138, 0.35); padding: 8px 10px; text-align: left; }
+    .md-prose th { font-weight: 600; background: rgba(78, 222, 163, 0.08); }
+    .md-prose code { font-family: 'Geist Mono', monospace; font-size: 12px; padding: 1px 5px; border-radius: 4px; background: rgba(173, 198, 255, 0.14); }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin-icon { animation: spin 1s linear infinite; }
+  </style>
+</head>
+<body class="min-h-screen bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased transition-colors duration-state-change">
+
+  <div class="min-h-screen flex flex-col max-w-[1440px] mx-auto px-gutter-md lg:px-page-margin pt-gutter-md pb-24 gap-section">
+
+    <!-- ===================================================================
+         COMPONENT 1: TopHeaderComponent
+         =================================================================== -->
+    <header id="top-header-component" class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant dark:bg-dark-surface-container-low dark:border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate">
+            LangGraph ToC Studio
+          </h1>
+          <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">
+            협업형 목차 작성 및 출간 기획서 생성 에이전트 대시보드
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- Server Connection Status (클릭 시 Cloud Run URL 설정 모달 열기) -->
+        <button id="server-status-btn" type="button" title="Cloud Run 서버 URL 설정 및 연결 점검"
+          class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+          <span id="server-status-dot" class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline shrink-0" aria-hidden="true"></span>
+          <span id="server-status-label" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Checking...</span>
+        </button>
+
+        <!-- GAS <-> Cloud Run Bridge Badge -->
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-[15px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">sync_alt</span>
+          <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">GAS(code.gs) ↔ Cloud Run(main.py)</span>
+        </div>
+
+        <!-- Session thread_id -->
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant">
+          <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">thread_id:</span>
+          <span id="current-thread-id" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">toc_init</span>
+          <button id="new-session-btn" type="button" title="새 세션(thread_id) 생성"
+            class="ml-1 inline-flex items-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">refresh</span>
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" type="button" aria-label="다크/라이트 모드 전환"
+          class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span id="theme-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         COMPONENT 4: LangGraphVisualizerCard (Top-level 8-Node Graph Diagram)
+         =================================================================== -->
+    <section id="langgraph-visualizer-card" aria-labelledby="visualizer-title"
+      class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant dark:bg-dark-surface-container-low dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">schema</span>
+          <h2 id="visualizer-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+            8-노드 LangGraph 그래프 구성도 및 실행 추적
+          </h2>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span id="supervisor-count-badge" class="font-mono text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-secondary dark:bg-dark-surface-container dark:text-dark-secondary">
+            supervisor_calls: 0 / 2
+          </span>
+          <span id="graph-phase-badge" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container-high dark:text-dark-on-surface-variant">
+            active_node: standby
+          </span>
+        </div>
+      </div>
+
+      <!-- 8-Node Vertex & Edge Graph Diagram (SVG) -->
+      <div class="w-full overflow-x-auto rounded bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant p-gutter-md">
+        <svg viewBox="0 0 1120 265" class="w-full min-w-[820px] h-auto" role="img" aria-label="8-노드 LangGraph 실행 흐름도">
+          <defs>
+            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" class="text-light-outline dark:text-dark-outline"></path>
+            </marker>
+            <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" class="text-light-primary dark:text-dark-primary"></path>
+            </marker>
+            <marker id="arrow-secondary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" class="text-light-secondary dark:text-dark-secondary"></path>
+            </marker>
+          </defs>
+
+          <!-- Fixed: business_analyst -> supervisor -->
+          <path d="M 165 130 L 225 130" stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#arrow-muted)" class="text-light-outline dark:text-dark-outline"></path>
+
+          <!-- Conditional 1: supervisor -> 4 workers -->
+          <path d="M 355 110 L 435 55" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#arrow-muted)" class="text-light-outline dark:text-dark-outline"></path>
+          <path d="M 365 130 L 435 130" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#arrow-muted)" class="text-light-outline dark:text-dark-outline"></path>
+          <path d="M 355 150 L 435 205" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#arrow-muted)" class="text-light-outline dark:text-dark-outline"></path>
+          <!-- supervisor -> communicator (직접 보고/호출 제한 초과) -->
+          <path d="M 320 104 C 360 12, 870 12, 912 100" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-secondary)" class="text-light-secondary dark:text-dark-secondary"></path>
+          <text x="615" y="16" text-anchor="middle" class="fill-current text-light-secondary dark:text-dark-secondary text-[11px] font-mono">supervisor_router → communicator (검수 통과 / 호출 &gt; 2회)</text>
+
+          <!-- Fixed: web_search_agent -> vector_search_agent -->
+          <path d="M 517 106 L 517 82" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#arrow-secondary)" class="text-light-secondary dark:text-dark-secondary"></path>
+
+          <!-- Cyclic: vector_search_agent -> business_analyst -->
+          <path d="M 440 44 C 280 28, 120 42, 92 100" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-secondary)" class="text-light-secondary dark:text-dark-secondary"></path>
+
+          <!-- Fixed: content_strategist -> outline_reviewer -->
+          <path d="M 595 205 L 656 146" stroke="currentColor" stroke-width="1.8" fill="none" marker-end="url(#arrow-muted)" class="text-light-outline dark:text-dark-outline"></path>
+
+          <!-- Cyclic: outline_reviewer -> business_analyst -->
+          <path d="M 727 156 C 727 254, 90 254, 90 160" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-muted)" class="text-light-outline dark:text-dark-outline"></path>
+          <text x="415" y="256" text-anchor="middle" class="fill-current text-light-on-surface-variant dark:text-dark-on-surface-variant text-[10.5px] font-mono">자체 검수 순환 (outline_reviewer → business_analyst)</text>
+
+          <!-- Conditional 2: communicator -> book_proposal_generator -> END -->
+          <path id="edge-approve-1" d="M 915 158 L 915 190" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow-muted)" class="text-light-outline dark:text-dark-outline transition-colors"></path>
+          <path id="edge-approve-2" d="M 1015 218 L 1052 218" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow-muted)" class="text-light-outline dark:text-dark-outline transition-colors"></path>
+
+          <!-- Node 1: business_analyst -->
+          <g id="node-business_analyst" transform="translate(15, 104)">
+            <rect id="rect-business_analyst" width="150" height="52" rx="8" class="fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></rect>
+            <text x="75" y="23" text-anchor="middle" class="fill-current text-light-on-surface dark:text-dark-on-surface text-[12px] font-mono font-medium">business_analyst</text>
+            <text id="sub-business_analyst" x="75" y="40" text-anchor="middle" class="fill-current text-light-on-surface-variant dark:text-dark-on-surface-variant text-[11px]">대기</text>
+          </g>
+
+          <!-- Node 2: supervisor -->
+          <g id="node-supervisor" transform="translate(230, 104)">
+            <rect id="rect-supervisor" width="135" height="52" rx="8" class="fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></rect>
+            <text x="67" y="23" text-anchor="middle" class="fill-current text-light-on-surface dark:text-dark-on-surface text-[12px] font-mono font-medium">supervisor</text>
+            <text id="sub-supervisor" x="67" y="40" text-anchor="middle" class="fill-current text-light-on-surface-variant dark:text-dark-on-surface-variant text-[11px]">대기</text>
+          </g>
+
+          <!-- Node 3: vector_search_agent -->
+          <g id="node-vector_search_agent" transform="translate(440, 30)">
+            <rect id="rect-vector_search_agent" width="155" height="48" rx="8" class="fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></rect>
+            <text x="77" y="21" text-anchor="middle" class="fill-current text-light-on-surface dark:text-dark-on-surface text-[11px] font-mono">vector_search_agent</text>
+            <text id="sub-vector_search_agent" x="77" y="37" text-anchor="middle" class="fill-current text-light-on-surface-variant dark:text-dark-on-surface-variant text-[11px]">Chroma 검색</text>
+          </g>
+
+          <!-- Node 4: web_search_agent -->
+          <g id="node-web_search_agent" transform="translate(440, 106)">
+            <rect id="rect-web_search_agent" width="155" height="48" rx="8" class="fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></rect>
+            <text x="77" y="21" text-anchor="middle" class="fill-current text-light-on-surface dark:text-dark-on-surface text-[11px] font-mono">web_search_agent</text>
+            <text id="sub-web_search_agent" x="77" y="37" text-anchor="middle" class="fill-current text-light-on-surface-variant dark:text-dark-on-surface-variant text-[11px]">Tavily 보완 검색</text>
+          </g>
+
+          <!-- Node 5: content_strategist -->
+          <g id="node-content_strategist" transform="translate(440, 182)">
+            <rect id="rect-content_strategist" width="155" height="48" rx="8" class="fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></rect>
+            <text x="77" y="21" text-anchor="middle" class="fill-current text-light-on-surface dark:text-dark-on-surface text-[11px] font-mono">content_strategist</text>
+            <text id="sub-content_strategist" x="77" y="37" text-anchor="middle" class="fill-current text-light-on-surface-variant dark:text-dark-on-surface-variant text-[11px]">목차 설계</text>
+          </g>
+
+          <!-- Node 6: outline_reviewer -->
+          <g id="node-outline_reviewer" transform="translate(660, 104)">
+            <rect id="rect-outline_reviewer" width="135" height="52" rx="8" class="fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></rect>
+            <text x="67" y="23" text-anchor="middle" class="fill-current text-light-on-surface dark:text-dark-on-surface text-[12px] font-mono font-medium">outline_reviewer</text>
+            <text id="sub-outline_reviewer" x="67" y="40" text-anchor="middle" class="fill-current text-light-on-surface-variant dark:text-dark-on-surface-variant text-[11px]">8대 기준 검수</text>
+          </g>
+
+          <!-- Node 7: communicator (HITL) -->
+          <g id="node-communicator" transform="translate(850, 104)">
+            <rect id="rect-communicator" width="135" height="52" rx="8" class="fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></rect>
+            <text x="67" y="23" text-anchor="middle" class="fill-current text-light-on-surface dark:text-dark-on-surface text-[12px] font-mono font-medium">communicator</text>
+            <text id="sub-communicator" x="67" y="40" text-anchor="middle" class="fill-current text-light-on-surface-variant dark:text-dark-on-surface-variant text-[11px]">HITL 대기</text>
+          </g>
+
+          <!-- Node 8: book_proposal_generator -->
+          <g id="node-book_proposal_generator" transform="translate(825, 194)">
+            <rect id="rect-book_proposal_generator" width="190" height="48" rx="8" class="fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></rect>
+            <text x="95" y="21" text-anchor="middle" class="fill-current text-light-on-surface dark:text-dark-on-surface text-[11px] font-mono">book_proposal_generator</text>
+            <text id="sub-book_proposal_generator" x="95" y="37" text-anchor="middle" class="fill-current text-light-on-surface-variant dark:text-dark-on-surface-variant text-[11px]">is_approved=True 시 실행</text>
+          </g>
+
+          <!-- END Terminal Node -->
+          <g id="node-end" transform="translate(1055, 200)">
+            <rect id="rect-end" width="52" height="36" rx="18" class="fill-light-surface-container-lowest dark:fill-dark-surface-container stroke-light-outline-variant dark:stroke-dark-outline-variant" stroke-width="1.5"></rect>
+            <text x="26" y="22" text-anchor="middle" class="fill-current text-light-on-surface dark:text-dark-on-surface text-[11px] font-mono font-medium">END</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Step-by-Step Execution & Inter-Agent Shared Context Cards -->
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          단계별 실행 및 에이전트 간 작업 공유 내역 (Shared Context &amp; Review Feedback)
+        </h3>
+
+        <div id="agent-timeline-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+          <article class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant flex flex-col gap-gutter-xs lg:col-span-4">
+            <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              아직 실행된 에이전트 단계가 없습니다. 아래 워크스페이스에서 목차 주제를 입력하고 실행해 보세요.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MAIN DUAL PANEL (12-column split on desktop, stacked on mobile)
+         =================================================================== -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-section items-start">
+
+      <!-- =================================================================
+           COMPONENT 2: RagKnowledgePanel (Left 4 cols, Blue Accent)
+           ================================================================= -->
+      <section id="rag-knowledge-panel" aria-labelledby="rag-panel-title"
+        class="lg:col-span-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant dark:bg-dark-surface-container-low dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">database</span>
+            <h2 id="rag-panel-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+              RAG 지식베이스
+            </h2>
+          </div>
+          <span class="font-mono text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-secondary dark:bg-dark-surface-container-high dark:text-dark-secondary">
+            Chroma Store
+          </span>
+        </div>
+
+        <!-- External URL / Document Input -->
+        <form id="rag-ingest-form" class="flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              외부 참고 문서 · 웹 URL 적재
+            </span>
+            <input id="rag-url-input" type="url" placeholder="https://langchain-ai.github.io/langgraph/..."
+              class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant dark:text-dark-on-surface dark:placeholder:text-dark-on-surface-variant text-body-sm focus:border-light-secondary dark:focus:border-dark-secondary focus:ring-0">
+          </label>
+          <details class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+            <summary class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">
+              직접 참고 텍스트 입력 (선택)
+            </summary>
+            <div class="flex flex-col gap-gutter-xs mt-gutter-xs pb-gutter-xs">
+              <input id="rag-title-input" type="text" placeholder="문서 제목 (예: 사내 아키텍처 가이드)"
+                class="w-full px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-sm">
+              <textarea id="rag-text-input" rows="3" placeholder="Chroma DB에 직접 임베딩할 참고 텍스트를 붙여넣으세요..."
+                class="w-full px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-sm"></textarea>
+            </div>
+          </details>
+          <button id="rag-build-btn" type="submit"
+            class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label hover:opacity-90 transition-opacity disabled:opacity-50">
+            <span id="rag-build-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+            <span id="rag-build-label" class="text-label-lg">RAG 인덱스 빌드</span>
+          </button>
+        </form>
+
+        <!-- Summary Metric Cards -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">적재 문서</span>
+            <span id="rag-doc-count" class="font-headline text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums">0</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">분할 청크</span>
+            <span id="rag-chunk-count" class="font-headline text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums">0</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">임베딩 차원</span>
+            <span id="rag-dim-count" class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">768d</span>
+          </div>
+        </div>
+
+        <!-- Active Vector Chunks List -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              활성 벡터 청크 목록
+            </h3>
+            <button id="rag-refresh-btn" type="button" class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary hover:underline">
+              새로고침
+            </button>
+          </div>
+
+          <div id="rag-chunks-list" class="flex flex-col gap-gutter-sm max-h-[520px] overflow-y-auto pr-1">
+            <article class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant">
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                적재된 벡터 청크가 없습니다. URL 또는 참고 텍스트를 입력해 RAG 인덱스를 빌드하거나 에이전트 웹 검색을 실행하세요.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           COMPONENT 3: TocWorkspacePanel (Right 8 cols, Emerald Accent)
+           ================================================================= -->
+      <section id="toc-workspace-panel" aria-labelledby="toc-panel-title"
+        class="lg:col-span-8 rounded-md bg-light-surface-container-lowest border border-light-outline-variant dark:bg-dark-surface-container-low dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">edit_document</span>
+            <h2 id="toc-panel-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+              목차 기획 및 출간 워크스페이스
+            </h2>
+          </div>
+          <span id="approval-status-badge" class="font-mono text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant dark:bg-dark-surface-container-high dark:text-dark-on-surface-variant">
+            is_approved = False (HITL 검수 중)
+          </span>
+        </div>
+
+        <!-- Topic & Feedback Input + Example Chips -->
+        <form id="toc-prompt-form" class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col sm:flex-row gap-gutter-sm">
+            <input id="toc-topic-input" type="text"
+              placeholder="목차 주제 또는 수정 피드백을 입력하세요... (예: LangGraph 기반 멀티 에이전트 실무 설계서 목차 작성)"
+              aria-label="목차 주제 및 수정 피드백 입력"
+              class="flex-1 px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant dark:text-dark-on-surface dark:placeholder:text-dark-on-surface-variant text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+            <button id="run-agent-btn" type="submit"
+              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label hover:opacity-90 transition-opacity shrink-0 disabled:opacity-50">
+              <span id="run-agent-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span id="run-agent-label" class="text-label-lg">에이전트 실행</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mr-gutter-xs">예시 주제:</span>
+            <button type="button" class="example-topic-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+              LangGraph 실무 입문서
+            </button>
+            <button type="button" class="example-topic-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+              AI Agent SaaS 사업 제안서
+            </button>
+            <button type="button" class="example-topic-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+              12주 LLM 엔지니어링 강의계획서
+            </button>
+          </div>
+        </form>
+
+        <!-- Intent / Requirements / AI Recommendation Card -->
+        <article class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">analytics</span>
+              <h3 class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                요구사항 분석 (business_analyst)
+              </h3>
+            </div>
+            <div id="user-request-box" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-pre-line text-pretty">
+              아직 분석된 요구사항이 없습니다. 주제를 입력하고 에이전트를 실행하세요.
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs md:border-l md:border-light-outline-variant md:dark:border-dark-outline-variant md:pl-gutter-md">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">assistant</span>
+              <h3 class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                AI 팀 추천안 (ai_recommendation)
+              </h3>
+            </div>
+            <p id="ai-recommendation-text" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-pre-line text-pretty">
+              에이전트가 자료 검색과 목차 검수를 마치면 최적의 다음 단계 제안이 이곳에 표시됩니다.
+            </p>
+          </div>
+        </article>
+
+        <!-- Reviewer Feedback & Communicator Report Accordion -->
+        <details id="review-feedback-box" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant">
+          <summary class="flex items-center justify-between px-gutter-md py-gutter-sm cursor-pointer list-none">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">fact_check</span>
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">자체 검수 리포트 (outline_reviewer) &amp; Communicator 보고</span>
+            </div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">펼치기/접기</span>
+          </summary>
+          <div class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <div id="communicator-report-content" class="text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-pre-line"></div>
+            <div id="review-feedback-content" class="p-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-pre-line"></div>
+          </div>
+        </details>
+
+        <!-- Result Artifact Tab Viewer -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div role="tablist" aria-label="산출물 전환 탭"
+              class="inline-flex flex-wrap p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container-lowest dark:border-dark-outline-variant gap-gutter-xs">
+              <button role="tab" id="tab-outline" aria-selected="true" aria-controls="panel-outline" tabindex="0"
+                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+                <span class="text-label-lg">계층형 목차 (outline.md)</span>
+              </button>
+              <button role="tab" id="tab-proposal" aria-selected="false" aria-controls="panel-proposal" tabindex="-1"
+                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label transition-colors">
+                <span id="proposal-lock-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+                <span class="text-label-lg">출간 기획서 &amp; 집필 가이드 (book_proposal.md)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 1: Hierarchical ToC (outline.md) -->
+          <div role="tabpanel" id="panel-outline" aria-labelledby="tab-outline" tabindex="0" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <p id="outline-summary-meta" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                작성된 목차가 없습니다.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="toggle-raw-outline-btn" type="button"
+                  class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">code</span>
+                  <span>원문 마크다운</span>
+                </button>
+                <button id="copy-outline-btn" type="button"
+                  class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span class="text-label-lg">목차 복사</span>
+                </button>
+                <button id="approve-toc-btn" type="button"
+                  class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label hover:opacity-90 transition-opacity disabled:opacity-50">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                  <span class="text-label-lg">최종 목차 승인</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Chapter Cards Tree -->
+            <div id="outline-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <article class="md:col-span-2 p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant text-center">
+                <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  상단 입력창에 목차 주제를 입력하고 <strong>에이전트 실행</strong>을 누르면 8-노드 LangGraph가 참고자료를 검색하고 계층형 목차를 생성합니다.
+                </p>
+              </article>
+            </div>
+
+            <!-- Raw Markdown Viewer (toggleable) -->
+            <pre id="outline-raw-pre" hidden class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm overflow-x-auto whitespace-pre-wrap max-h-[540px] overflow-y-auto"></pre>
+          </div>
+
+          <!-- TAB PANEL 2: Book Proposal & Writing Guide (book_proposal.md) -->
+          <div role="tabpanel" id="panel-proposal" aria-labelledby="tab-proposal" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+            <!-- Locked Banner -->
+            <div id="proposal-locked-notice" class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant flex flex-col items-center text-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">lock_clock</span>
+              <h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                최종 목차 승인 대기 중입니다
+              </h4>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">
+                [계층형 목차 (outline.md)] 탭에서 <strong>최종 목차 승인</strong>을 클릭하면 <span class="font-mono">book_proposal_generator</span> 노드가 실행되어 출간 기획서와 장별 집필 명세서가 자동 생성됩니다.
+              </p>
+              <button id="quick-approve-btn" type="button"
+                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label hover:opacity-90 transition-opacity disabled:opacity-50">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span class="text-label-lg">지금 최종 목차 승인하고 기획서 생성하기</span>
+              </button>
+            </div>
+
+            <!-- Unlocked Proposal Content -->
+            <div id="proposal-unlocked-content" hidden class="flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span id="proposal-status-title" class="font-label text-label-lg text-light-primary dark:text-dark-primary">
+                  book_proposal.md 생성 완료
+                </span>
+                <div class="flex items-center gap-gutter-sm">
+                  <button id="copy-proposal-btn" type="button"
+                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                    <span class="text-label-lg">전체 복사</span>
+                  </button>
+                  <button id="save-proposal-btn" type="button"
+                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label hover:opacity-90 transition-opacity">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">save_alt</span>
+                    <span class="text-label-lg">book_proposal.md 다운로드</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="proposal-rendered-body" class="md-prose p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant overflow-x-auto"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Cloud Run Server Configuration Modal -->
+  <div id="config-modal" hidden class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+          Cloud Run 백엔드 서버 연결 설정
+        </h3>
+        <button id="close-config-modal-btn" type="button" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Google Cloud Run 배포 URL(예: <span class="font-mono">https://book-writer-agent-xxxx.a.run.app</span>) 또는 로컬 테스트 주소(<span class="font-mono">http://localhost:8080</span>)를 입력하세요.
+      </p>
+      <form id="config-form" class="flex flex-col gap-gutter-sm">
+        <input id="cloud-run-url-input" type="url" required placeholder="https://book-writer-agent-xxxx.a.run.app"
+          class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-body-sm font-mono">
+        <div class="flex justify-end gap-gutter-sm mt-gutter-xs">
+          <button id="cancel-config-btn" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant text-label-lg">
+            취소
+          </button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg font-label">
+            저장 및 연결 확인
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" hidden role="status" aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 px-gutter-md py-gutter-sm rounded bg-light-inverse-surface text-light-inverse-on-surface dark:bg-dark-inverse-surface dark:text-dark-inverse-on-surface text-label-lg font-label shadow-lg">
+    처리되었습니다.
+  </div>
+
+  <script>
+    (function () {
+      const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+      const ALL_NODES = [
+        'business_analyst',
+        'supervisor',
+        'vector_search_agent',
+        'web_search_agent',
+        'content_strategist',
+        'outline_reviewer',
+        'communicator',
+        'book_proposal_generator'
+      ];
+
+      const appState = {
+        threadId: localStorage.getItem('langgraph_toc_thread_id') || generateThreadId(),
+        directBaseUrl: localStorage.getItem('langgraph_toc_server_url') || 'http://localhost:8080',
+        useDirectMode: !IS_GAS,
+        outline: '',
+        bookProposal: '',
+        isApproved: false,
+        isLoading: false
+      };
+
+      function generateThreadId() {
+        const hex = Math.random().toString(16).slice(2, 10);
+        const id = 'toc_' + hex;
+        localStorage.setItem('langgraph_toc_thread_id', id);
+        return id;
+      }
+
+      document.getElementById('current-thread-id').textContent = appState.threadId;
+
+      // =====================================================================
+      // 1. 유틸리티 (Toast, HTML Escape, Markdown Renderer)
+      // =====================================================================
+      const toastEl = document.getElementById('toast-banner');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderMarkdownToHtml(mdText) {
+        const lines = String(mdText || '').split(/\r?\n/);
+        let html = '';
+        let inUl = false;
+        let inTable = false;
+
+        function closeLists() {
+          if (inUl) { html += '</ul>'; inUl = false; }
+        }
+        function closeTable() {
+          if (inTable) { html += '</tbody></table>'; inTable = false; }
+        }
+        function inlineFmt(text) {
+          return escapeHtml(text)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" class="underline text-light-secondary dark:text-dark-secondary break-all">$1</a>');
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const raw = lines[i];
+          const trimmed = raw.trim();
+
+          if (!trimmed) {
+            closeLists();
+            closeTable();
+            continue;
+          }
+
+          // Markdown Table
+          if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+            closeLists();
+            const cells = trimmed.slice(1, -1).split('|').map(c => c.trim());
+            const isSeparator = cells.every(c => /^:?-{2,}:?$/.test(c));
+            if (isSeparator) continue;
+            if (!inTable) {
+              html += '<table><thead><tr>' + cells.map(c => '<th>' + inlineFmt(c) + '</th>').join('') + '</tr></thead><tbody>';
+              inTable = true;
+            } else {
+              html += '<tr>' + cells.map(c => '<td>' + inlineFmt(c) + '</td>').join('') + '</tr>';
+            }
+            continue;
+          } else {
+            closeTable();
+          }
+
+          if (trimmed.startsWith('### ')) {
+            closeLists();
+            html += '<h3>' + inlineFmt(trimmed.slice(4)) + '</h3>';
+          } else if (trimmed.startsWith('## ')) {
+            closeLists();
+            html += '<h2>' + inlineFmt(trimmed.slice(3)) + '</h2>';
+          } else if (trimmed.startsWith('# ')) {
+            closeLists();
+            html += '<h1>' + inlineFmt(trimmed.slice(2)) + '</h1>';
+          } else if (/^[-*]\s+/.test(trimmed)) {
+            if (!inUl) { html += '<ul>'; inUl = true; }
+            html += '<li>' + inlineFmt(trimmed.replace(/^[-*]\s+/, '')) + '</li>';
+          } else {
+            closeLists();
+            html += '<p>' + inlineFmt(trimmed) + '</p>';
+          }
+        }
+        closeLists();
+        closeTable();
+        return html;
+      }
+
+      // =====================================================================
+      // 2. GAS <-> Cloud Run 통신 어댑터 (GAS google.script.run + Direct fallback)
+      // =====================================================================
+      function callGas(fnName, arg) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject);
+          if (arg !== undefined) {
+            runner[fnName](arg);
+          } else {
+            runner[fnName]();
+          }
+        });
+      }
+
+      async function directFetch(path, method, payload) {
+        const base = appState.directBaseUrl.replace(/\/+$/, '');
+        const opts = { method: method || 'GET', headers: { Accept: 'application/json' } };
+        if (payload !== undefined) {
+          opts.headers['Content-Type'] = 'application/json';
+          opts.body = JSON.stringify(payload);
+        }
+        const resp = await fetch(base + path, opts);
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          return { ok: false, status: 'HTTP_ERROR', httpCode: resp.status, message: data.detail || ('HTTP ' + resp.status), data };
+        }
+        return { ok: true, status: 'ONLINE', httpCode: resp.status, cloudRunUrl: base, data };
+      }
+
+      async function apiCall(gasFn, path, method, payload) {
+        if (IS_GAS && !appState.useDirectMode) {
+          const res = await callGas(gasFn, payload);
+          if (res && res.status === 'LOCALHOST_DIRECT_MODE' && res.cloudRunUrl) {
+            appState.directBaseUrl = res.cloudRunUrl;
+            appState.useDirectMode = true;
+            return directFetch(path, method, payload);
+          }
+          return res;
+        }
+        return directFetch(path, method, payload);
+      }
+
+      // =====================================================================
+      // 3. UI 상태 갱신 함수들
+      // =====================================================================
+      function setServerBadge(online, text) {
+        const dot = document.getElementById('server-status-dot');
+        const label = document.getElementById('server-status-label');
+        dot.className = 'w-2 h-2 rounded-full shrink-0 ' + (online
+          ? 'bg-light-primary dark:bg-dark-primary'
+          : 'bg-light-tertiary dark:bg-dark-tertiary');
+        label.className = 'font-mono text-label-sm ' + (online
+          ? 'text-light-primary dark:text-dark-primary'
+          : 'text-light-tertiary dark:text-dark-tertiary');
+        label.textContent = text;
+      }
+
+      function setLoading(loading, buttonLabel) {
+        appState.isLoading = loading;
+        const runBtn = document.getElementById('run-agent-btn');
+        const approveBtn = document.getElementById('approve-toc-btn');
+        const quickApproveBtn = document.getElementById('quick-approve-btn');
+        const icon = document.getElementById('run-agent-icon');
+        const label = document.getElementById('run-agent-label');
+
+        runBtn.disabled = loading;
+        approveBtn.disabled = loading;
+        quickApproveBtn.disabled = loading;
+
+        if (loading) {
+          icon.textContent = 'progress_activity';
+          icon.classList.add('spin-icon');
+          label.textContent = buttonLabel || '에이전트 실행 중...';
+        } else {
+          icon.textContent = 'play_arrow';
+          icon.classList.remove('spin-icon');
+          label.textContent = '에이전트 실행';
+        }
+      }
+
+      function updateGraphVisualization(steps, isApproved, supervisorCalls) {
+        document.getElementById('supervisor-count-badge').textContent = 'supervisor_calls: ' + (supervisorCalls || 0) + ' / 2';
+
+        // Reset all nodes
+        ALL_NODES.forEach((nodeId) => {
+          const rect = document.getElementById('rect-' + nodeId);
+          if (!rect) return;
+          rect.setAttribute('stroke-width', '1.5');
+          rect.classList.remove(
+            'stroke-light-primary', 'dark:stroke-dark-primary',
+            'stroke-light-secondary', 'dark:stroke-dark-secondary'
+          );
+          rect.classList.add('stroke-light-outline-variant', 'dark:stroke-dark-outline-variant');
+        });
+
+        const executedMap = {};
+        (steps || []).forEach((s) => { executedMap[s.node] = s; });
+
+        Object.keys(executedMap).forEach((nodeId) => {
+          const stepInfo = executedMap[nodeId];
+          const rect = document.getElementById('rect-' + nodeId);
+          const sub = document.getElementById('sub-' + nodeId);
+          if (rect) {
+            rect.setAttribute('stroke-width', '2');
+            rect.classList.remove('stroke-light-outline-variant', 'dark:stroke-dark-outline-variant');
+            const isSearch = nodeId === 'vector_search_agent' || nodeId === 'web_search_agent';
+            rect.classList.add(
+              isSearch ? 'stroke-light-secondary' : 'stroke-light-primary',
+              isSearch ? 'dark:stroke-dark-secondary' : 'dark:stroke-dark-primary'
+            );
+          }
+          if (sub) {
+            const sec = ((stepInfo.duration_ms || 0) / 1000).toFixed(1) + 's';
+            sub.textContent = '완료 · ' + sec;
+          }
+        });
+
+        const lastStep = (steps && steps.length) ? steps[steps.length - 1] : null;
+        if (isApproved) {
+          document.getElementById('graph-phase-badge').textContent = 'active_node: book_proposal_generator → END';
+          document.getElementById('sub-communicator').textContent = '승인 완료';
+          ['edge-approve-1', 'edge-approve-2'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.removeAttribute('stroke-dasharray');
+            el.setAttribute('marker-end', 'url(#arrow-active)');
+            el.classList.remove('text-light-outline', 'dark:text-dark-outline');
+            el.classList.add('text-light-primary', 'dark:text-dark-primary');
+          });
+          const endRect = document.getElementById('rect-end');
+          if (endRect) {
+            endRect.classList.remove('stroke-light-outline-variant', 'dark:stroke-dark-outline-variant');
+            endRect.classList.add('stroke-light-primary', 'dark:stroke-dark-primary');
+          }
+        } else if (lastStep) {
+          document.getElementById('graph-phase-badge').textContent =
+            'active_node: ' + lastStep.node + (lastStep.node === 'communicator' ? ' (승인 대기)' : '');
+        }
+      }
+
+      function renderTimeline(steps) {
+        const container = document.getElementById('agent-timeline-list');
+        if (!steps || !steps.length) return;
+        container.innerHTML = steps.map((s) => {
+          const sec = ((s.duration_ms || 0) / 1000).toFixed(1) + 's';
+          const isSearch = s.node === 'vector_search_agent' || s.node === 'web_search_agent';
+          const accentText = isSearch
+            ? 'text-light-secondary dark:text-dark-secondary'
+            : 'text-light-primary dark:text-dark-primary';
+          const highlightBorder = (s.node === 'communicator' || s.node === 'book_proposal_generator')
+            ? 'border-light-primary dark:border-dark-primary dark:bg-dark-surface-container-high'
+            : 'border-light-outline-variant dark:border-dark-outline-variant dark:bg-dark-surface-container';
+          return (
+            '<article class="p-gutter-sm rounded bg-light-surface-container-low border ' + highlightBorder + ' flex flex-col gap-gutter-xs">' +
+              '<div class="flex items-center justify-between gap-gutter-xs">' +
+                '<span class="font-mono text-mono-sm ' + accentText + '">' + s.step + '. ' + escapeHtml(s.node) + '</span>' +
+                '<span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">' + escapeHtml(s.timestamp || '') + ' · ' + sec + '</span>' +
+              '</div>' +
+              '<p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">' + escapeHtml(s.summary || '') + '</p>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderRagSnapshot(rag) {
+        if (!rag) return;
+        document.getElementById('rag-doc-count').textContent = String(rag.doc_count || 0);
+        document.getElementById('rag-chunk-count').textContent = String(rag.chunk_count || 0);
+        document.getElementById('rag-dim-count').textContent = String(rag.embedding_dim || 768) + 'd';
+
+        const listEl = document.getElementById('rag-chunks-list');
+        const chunks = rag.chunks || [];
+        if (!chunks.length) {
+          listEl.innerHTML =
+            '<article class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant">' +
+              '<p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">적재된 벡터 청크가 없습니다. 외부 URL 또는 텍스트를 추가해 주세요.</p>' +
+            '</article>';
+          return;
+        }
+
+        listEl.innerHTML = chunks.slice(0, 12).map((c) => {
+          const simBadge = c.similarity !== null && c.similarity !== undefined
+            ? 'sim ' + Number(c.similarity).toFixed(2)
+            : '#' + (c.chunk_index || 0);
+          return (
+            '<article class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant flex flex-col gap-gutter-xs">' +
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary truncate">' + escapeHtml(c.title || c.id) + '</span>' +
+                '<span class="font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums shrink-0">' + escapeHtml(simBadge) + '</span>' +
+              '</div>' +
+              '<p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">' + escapeHtml(c.preview || '') + '</p>' +
+              (c.source ? '<span class="font-mono text-[11px] text-light-outline dark:text-dark-outline truncate">' + escapeHtml(c.source) + '</span>' : '') +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function parseChaptersFromOutline(outlineMd) {
+        const text = String(outlineMd || '');
+        const chapters = [];
+        const chapterRegex = /(?:^|\n)#{2,3}\s*(Chapter\s*\d+[^\n]*)/gi;
+        const matches = [...text.matchAll(chapterRegex)];
+
+        for (let i = 0; i < matches.length; i++) {
+          const start = matches[i].index;
+          const end = i + 1 < matches.length ? matches[i + 1].index : text.length;
+          const block = text.slice(start, end);
+          const heading = matches[i][1].trim();
+          const sections = [...block.matchAll(/(?:^|\n)#{3,4}\s*(Section[^\n]*)/gi)].map(m => m[1].trim());
+          const urls = [...new Set([...block.matchAll(/https?:\/\/[^\s)\]>]+/g)].map(m => m[0]))];
+          chapters.push({ index: i + 1, heading, sections, urls });
+        }
+        return chapters;
+      }
+
+      function renderOutline(outlineText) {
+        appState.outline = outlineText || '';
+        const rawPre = document.getElementById('outline-raw-pre');
+        rawPre.textContent = appState.outline;
+
+        const grid = document.getElementById('outline-cards-grid');
+        const metaEl = document.getElementById('outline-summary-meta');
+
+        if (!appState.outline || appState.outline === '아직 작성된 목차가 없습니다.') {
+          metaEl.textContent = '작성된 목차가 없습니다.';
+          return;
+        }
+
+        const chapters = parseChaptersFromOutline(appState.outline);
+        if (!chapters.length) {
+          metaEl.textContent = '목차 초안 작성 완료 (원문 마크다운 렌더링)';
+          grid.innerHTML =
+            '<article class="md:col-span-2 md-prose p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant">' +
+              renderMarkdownToHtml(appState.outline) +
+            '</article>';
+          return;
+        }
+
+        const totalSections = chapters.reduce((acc, ch) => acc + ch.sections.length, 0);
+        const totalUrls = new Set(chapters.flatMap(ch => ch.urls)).size;
+        metaEl.textContent = '총 ' + chapters.length + '개 장 · ' + totalSections + '개 절 · 참고문헌 URL ' + totalUrls + '건 매핑';
+
+        grid.innerHTML = chapters.map((ch) => {
+          const label = 'Chapter ' + String(ch.index).padStart(2, '0');
+          const cleanTitle = ch.heading.replace(/^Chapter\s*\d+\s*[:.-]?\s*/i, '') || ch.heading;
+          const secList = ch.sections.length
+            ? ch.sections.map(s => '<li>' + escapeHtml(s.replace(/^Section\s*/i, '')) + '</li>').join('')
+            : '<li>상세 섹션은 원문 마크다운 보기에서 확인하세요.</li>';
+          const refHtml = ch.urls.length
+            ? '<div class="pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">' +
+                ch.urls.slice(0, 2).map(u => '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener" class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary break-all hover:underline">ref: ' + escapeHtml(u) + '</a>').join('') +
+              '</div>'
+            : '';
+          return (
+            '<article class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">' + label + '</span>' +
+                '<span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + ch.sections.length + '개 절</span>' +
+              '</div>' +
+              '<h4 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + escapeHtml(cleanTitle) + '</h4>' +
+              '<ul class="flex flex-col gap-gutter-xs text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-md list-disc">' + secList + '</ul>' +
+              refHtml +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderProposal(proposalText, isApproved) {
+        appState.bookProposal = proposalText || '';
+        appState.isApproved = Boolean(isApproved);
+
+        const badge = document.getElementById('approval-status-badge');
+        const lockIcon = document.getElementById('proposal-lock-icon');
+        const lockedNotice = document.getElementById('proposal-locked-notice');
+        const unlockedContent = document.getElementById('proposal-unlocked-content');
+        const renderedBody = document.getElementById('proposal-rendered-body');
+
+        if (appState.isApproved && appState.bookProposal) {
+          badge.textContent = 'is_approved = True (기획서 생성 완료)';
+          badge.classList.add('text-light-primary', 'dark:text-dark-primary');
+          lockIcon.textContent = 'menu_book';
+          lockedNotice.hidden = true;
+          unlockedContent.hidden = false;
+          renderedBody.innerHTML = renderMarkdownToHtml(appState.bookProposal);
+        } else {
+          badge.textContent = 'is_approved = False (HITL 검수 중)';
+          badge.classList.remove('text-light-primary', 'dark:text-dark-primary');
+          lockIcon.textContent = 'lock';
+          lockedNotice.hidden = false;
+          unlockedContent.hidden = true;
+        }
+      }
+
+      function applyServerState(data) {
+        if (!data) return;
+        if (data.user_request) {
+          document.getElementById('user-request-box').textContent = data.user_request;
+        }
+        if (data.ai_recommendation) {
+          document.getElementById('ai-recommendation-text').textContent = data.ai_recommendation;
+        }
+        if (data.review_feedback || data.assistant_message) {
+          const reviewBox = document.getElementById('review-feedback-box');
+          reviewBox.hidden = false;
+          document.getElementById('communicator-report-content').textContent = data.assistant_message || '';
+          document.getElementById('review-feedback-content').textContent = data.review_feedback || '(아직 리뷰어 검수 결과가 없습니다.)';
+        }
+        if (data.execution_steps && data.execution_steps.length) {
+          renderTimeline(data.execution_steps);
+        }
+        updateGraphVisualization(data.execution_steps, data.is_approved, data.supervisor_call_count);
+        renderOutline(data.outline);
+        renderProposal(data.book_proposal, data.is_approved);
+      }
+
+      // =====================================================================
+      // 4. 초기 부팅 & 서버 연동 이벤트 핸들러
+      // =====================================================================
+      async function refreshHealthAndRag() {
+        try {
+          const healthRes = await apiCall('checkHealth', '/health', 'GET');
+          if (healthRes && healthRes.ok) {
+            const modeLabel = appState.useDirectMode ? 'Connected (Local)' : 'Connected';
+            setServerBadge(true, modeLabel);
+            const [ragRes, stateRes] = await Promise.all([
+              apiCall('getRagChunks', '/rag/chunks?limit=30', 'GET', 30),
+              apiCall('getSessionState', '/state/' + encodeURIComponent(appState.threadId), 'GET', appState.threadId)
+            ]);
+            if (ragRes && ragRes.ok) renderRagSnapshot(ragRes.data);
+            if (stateRes && stateRes.ok && stateRes.data) applyServerState(stateRes.data);
+          } else {
+            setServerBadge(false, healthRes && healthRes.status === 'CONFIG_REQUIRED' ? 'URL 설정 필요' : 'Disconnected');
+          }
+        } catch (err) {
+          setServerBadge(false, 'Disconnected');
+        }
+      }
+
+      // Theme Toggle
+      const htmlEl = document.documentElement;
+      const themeIcon = document.getElementById('theme-toggle-icon');
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        const isDark = htmlEl.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      // Tabs Switching
+      const tabOutline = document.getElementById('tab-outline');
+      const tabProposal = document.getElementById('tab-proposal');
+      const panelOutline = document.getElementById('panel-outline');
+      const panelProposal = document.getElementById('panel-proposal');
+
+      function activateTab(tabName) {
+        const isOutline = tabName === 'outline';
+        tabOutline.setAttribute('aria-selected', String(isOutline));
+        tabProposal.setAttribute('aria-selected', String(!isOutline));
+        const activeClasses = ['bg-light-primary', 'text-light-on-primary', 'dark:bg-dark-primary', 'dark:text-dark-on-primary'];
+        const inactiveClasses = ['text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'hover:bg-light-surface-container-high', 'dark:hover:bg-dark-surface-container-high'];
+
+        if (isOutline) {
+          tabOutline.classList.add(...activeClasses); tabOutline.classList.remove(...inactiveClasses);
+          tabProposal.classList.remove(...activeClasses); tabProposal.classList.add(...inactiveClasses);
+          panelOutline.hidden = false; panelProposal.hidden = true;
+        } else {
+          tabProposal.classList.add(...activeClasses); tabProposal.classList.remove(...inactiveClasses);
+          tabOutline.classList.remove(...activeClasses); tabOutline.classList.add(...inactiveClasses);
+          panelProposal.hidden = false; panelOutline.hidden = true;
+        }
+      }
+      tabOutline.addEventListener('click', () => activateTab('outline'));
+      tabProposal.addEventListener('click', () => activateTab('proposal'));
+
+      // Raw outline toggle
+      document.getElementById('toggle-raw-outline-btn').addEventListener('click', () => {
+        const pre = document.getElementById('outline-raw-pre');
+        pre.hidden = !pre.hidden;
+      });
+
+      // Example topic chips
+      const topicInput = document.getElementById('toc-topic-input');
+      document.querySelectorAll('.example-topic-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          topicInput.value = chip.textContent.trim() + ' 목차 작성 및 출간 기획';
+          topicInput.focus();
+        });
+      });
+
+      // New Session Button
+      document.getElementById('new-session-btn').addEventListener('click', () => {
+        appState.threadId = generateThreadId();
+        document.getElementById('current-thread-id').textContent = appState.threadId;
+        showToast('새 세션(' + appState.threadId + ')이 시작되었습니다.');
+      });
+
+      // Config Modal
+      const configModal = document.getElementById('config-modal');
+      const urlInput = document.getElementById('cloud-run-url-input');
+      document.getElementById('server-status-btn').addEventListener('click', async () => {
+        if (IS_GAS) {
+          try {
+            const cfg = await callGas('getServerConfig');
+            urlInput.value = (cfg && cfg.cloudRunUrl) || '';
+          } catch (_) {}
+        } else {
+          urlInput.value = appState.directBaseUrl;
+        }
+        configModal.hidden = false;
+      });
+      document.getElementById('close-config-modal-btn').addEventListener('click', () => { configModal.hidden = true; });
+      document.getElementById('cancel-config-btn').addEventListener('click', () => { configModal.hidden = true; });
+
+      document.getElementById('config-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const url = urlInput.value.trim().replace(/\/+$/, '');
+        if (!url) return;
+        appState.directBaseUrl = url;
+        localStorage.setItem('langgraph_toc_server_url', url);
+        if (IS_GAS) {
+          appState.useDirectMode = false;
+          await callGas('saveCloudRunUrl', url);
+        }
+        configModal.hidden = true;
+        showToast('서버 URL을 저장했습니다. 연결을 확인합니다...');
+        await refreshHealthAndRag();
+      });
+
+      // RAG Ingest Form
+      document.getElementById('rag-ingest-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const urlVal = document.getElementById('rag-url-input').value.trim();
+        const titleVal = document.getElementById('rag-title-input').value.trim();
+        const textVal = document.getElementById('rag-text-input').value.trim();
+        if (!urlVal && !textVal) {
+          showToast('적재할 웹 URL 또는 참고 텍스트를 입력해 주세요.');
+          return;
+        }
+        const btn = document.getElementById('rag-build-btn');
+        const label = document.getElementById('rag-build-label');
+        btn.disabled = true;
+        label.textContent = '임베딩 적재 중...';
+
+        try {
+          const res = await apiCall('ingestRagDocument', '/rag/ingest', 'POST', {
+            url: urlVal || null,
+            title: titleVal || null,
+            text: textVal || null
+          });
+          if (res && res.ok) {
+            renderRagSnapshot(res.data);
+            document.getElementById('rag-url-input').value = '';
+            document.getElementById('rag-text-input').value = '';
+            showToast('RAG 인덱스 빌드 완료 (+' + (res.data.added_chunks || 0) + ' 청크)');
+          } else {
+            showToast('RAG 적재 오류: ' + ((res && res.message) || '알 수 없는 오류'));
+          }
+        } catch (err) {
+          showToast('RAG 적재 실패: ' + err.message);
+        } finally {
+          btn.disabled = false;
+          label.textContent = 'RAG 인덱스 빌드';
+        }
+      });
+
+      document.getElementById('rag-refresh-btn').addEventListener('click', async () => {
+        const res = await apiCall('getRagChunks', '/rag/chunks?limit=30', 'GET', 30);
+        if (res && res.ok) {
+          renderRagSnapshot(res.data);
+          showToast('RAG 청크 목록을 갱신했습니다.');
+        }
+      });
+
+      // Chat / Feedback Submission
+      document.getElementById('toc-prompt-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (appState.isLoading) return;
+        const msg = topicInput.value.trim();
+        if (!msg) {
+          showToast('목차 주제 또는 수정 피드백을 입력해 주세요.');
+          return;
+        }
+        setLoading(true, 'LangGraph 실행 중...');
+        try {
+          const res = await apiCall('sendChatMessage', '/chat', 'POST', {
+            thread_id: appState.threadId,
+            message: msg,
+            approve: false
+          });
+          if (res && res.ok) {
+            applyServerState(res.data);
+            const ragRes = await apiCall('getRagChunks', '/rag/chunks?limit=30', 'GET', 30);
+            if (ragRes && ragRes.ok) renderRagSnapshot(ragRes.data);
+            topicInput.value = '';
+            if (res.data.is_approved && res.data.book_proposal) {
+              activateTab('proposal');
+              showToast('최종 승인 및 출간 기획서 생성이 완료되었습니다!');
+            } else {
+              showToast('에이전트 실행 완료! 목차와 리뷰 피드백을 확인해 주세요.');
+            }
+          } else {
+            showToast('실행 오류: ' + ((res && res.message) || '서버 응답 오류'));
+          }
+        } catch (err) {
+          showToast('통신 오류: ' + err.message);
+        } finally {
+          setLoading(false);
+        }
+      });
+
+      // Final ToC Approval -> triggers book_proposal_generator -> END
+      async function handleApproveToc() {
+        if (appState.isLoading) return;
+        setLoading(true, '기획서 자동 생성 중...');
+        try {
+          const res = await apiCall('sendChatMessage', '/chat', 'POST', {
+            thread_id: appState.threadId,
+            message: '최종 목차를 승인합니다. 출간 기획서와 장편 집필 명세서를 생성해 주세요.',
+            approve: true
+          });
+          if (res && res.ok) {
+            applyServerState(res.data);
+            activateTab('proposal');
+            showToast('최종 목차가 승인되어 outputs/book_proposal.md가 생성되었습니다.');
+          } else {
+            showToast('승인 처리 오류: ' + ((res && res.message) || '서버 응답 오류'));
+          }
+        } catch (err) {
+          showToast('승인 요청 실패: ' + err.message);
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      document.getElementById('approve-toc-btn').addEventListener('click', handleApproveToc);
+      document.getElementById('quick-approve-btn').addEventListener('click', handleApproveToc);
+
+      // Copy & Download Handlers
+      document.getElementById('copy-outline-btn').addEventListener('click', async () => {
+        if (!appState.outline) return showToast('복사할 목차가 없습니다.');
+        await navigator.clipboard.writeText(appState.outline);
+        showToast('outline.md 목차가 클립보드에 복사되었습니다.');
+      });
+
+      document.getElementById('copy-proposal-btn').addEventListener('click', async () => {
+        if (!appState.bookProposal) return showToast('복사할 출간 기획서가 없습니다.');
+        await navigator.clipboard.writeText(appState.bookProposal);
+        showToast('book_proposal.md 전체 내용이 클립보드에 복사되었습니다.');
+      });
+
+      document.getElementById('save-proposal-btn').addEventListener('click', () => {
+        if (!appState.bookProposal) return showToast('저장할 출간 기획서가 없습니다.');
+        const blob = new Blob([appState.bookProposal], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'book_proposal.md';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('book_proposal.md 파일 다운로드를 시작했습니다.');
+      });
+
+      // Boot
+      refreshHealthAndRag();
+    })();
+  </script>
+</body>
+</html>
